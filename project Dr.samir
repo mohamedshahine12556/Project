@@ -1,0 +1,68 @@
+using System;
+
+using System.Linq;
+
+
+
+namespace assignment_project
+{
+    internal class Program
+    {
+        class statistics
+        {
+            static void Main()
+            {
+                int[] data = {
+            115, 182, 191, 31, 196, 1099, 5, 172, 10, 179,
+            83, 21, 20, 21, 186, 177, 195, 193, 188, 199,
+            62, 109, 105, 183, 110
+        };
+
+                Array.Sort(data);
+
+                int n = data.Length;
+                double mean = data.Average();
+                double median = (n % 2 == 1) ? data[n / 2] : (data[n / 2 - 1] + data[n / 2]) / 2.0;
+                var mode = data.GroupBy(x => x)
+                               .OrderByDescending(g => g.Count())
+                               .First().Key;
+                double variance = data.Select(x => Math.Pow(x - mean, 2)).Average();
+                double stdDev = Math.Sqrt(variance);
+                int range = data.Max() - data.Min();
+                double Percentile(double p)
+                {
+                    double index = (p / 100.0) * (n - 1);
+                    int lower = (int)Math.Floor(index);
+                    int upper = (int)Math.Ceiling(index);
+                    if (lower == upper)
+                        return data[lower];
+                    return data[lower] + (data[upper] - data[lower]) * (index - lower);
+                }
+
+                double p20 = Percentile(20);
+                double p50 = Percentile(50);
+
+                double q1 = Percentile(25);
+                double q2 = Percentile(50);
+                double q3 = Percentile(75);
+
+                double iqr = q3 - q1;
+
+                int sum = data.Sum();
+                Console.WriteLine($"Mean = {mean}");
+                Console.WriteLine($"Mode = {mode}");
+                Console.WriteLine($"Median = {median}");
+                Console.WriteLine($"Variance = {variance}");
+                Console.WriteLine($"Standard Deviation = {stdDev}");
+                Console.WriteLine($"Range = {range}");
+                Console.WriteLine($"P20 = {p20}");
+                Console.WriteLine($"P50 = {p50}");
+                Console.WriteLine($"Q1 = {q1}");
+                Console.WriteLine($"Q2 = {q2}");
+                Console.WriteLine($"Q3 = {q3}");
+                Console.WriteLine($"IQR = {iqr}");
+                Console.WriteLine($"Summation = {sum}");
+            }
+        }
+    }
+    }
